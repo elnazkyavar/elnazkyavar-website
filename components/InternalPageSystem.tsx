@@ -73,11 +73,18 @@ function statusFor(page: ContentPage, section: ContentSection) {
 }
 
 function SectionLink({ section }: { section: ContentSection }) {
-  if (!section.link) return null;
-  const content = <>{section.link.label} <span aria-hidden="true">↗</span></>;
-  return section.link.href.startsWith("http")
-    ? <a className="internal-section-link" href={section.link.href} target="_blank" rel="noopener noreferrer">{content}</a>
-    : <Link className="internal-section-link" href={section.link.href}>{content}</Link>;
+  const links = section.links ?? (section.link ? [section.link] : []);
+  if (!links.length) return null;
+  return (
+    <div className="internal-section-links">
+      {links.map((item) => {
+        const content = <>{item.label} <span aria-hidden="true">↗</span></>;
+        return item.href.startsWith("http")
+          ? <a key={item.href} className="internal-section-link" href={item.href} target="_blank" rel="noopener noreferrer">{content}</a>
+          : <Link key={item.href} className="internal-section-link" href={item.href}>{content}</Link>;
+      })}
+    </div>
+  );
 }
 
 function EvidencePathway() {
