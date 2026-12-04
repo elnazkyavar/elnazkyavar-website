@@ -1,7 +1,8 @@
 import { contentPages, publications as localPublications, researchUpdates as localUpdates, type ContentPage, type Publication, type ResearchUpdate } from "./site-content-v2";
 import { researchNote03 } from "./research-note-03";
 import { researchNote04 } from "./research-note-04";
-import { researchNote05 } from "./research-note-05";\nimport { researchNote06 } from "./research-note-06";
+import { researchNote05 } from "./research-note-05";
+import { researchNote06 } from "./research-note-06";
 import { querySanity, sanityConfigured } from "./sanity";
 
 type PortableBlock = { _type?: string; children?: { text?: string }[] };
