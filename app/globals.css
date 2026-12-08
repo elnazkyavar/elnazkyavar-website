@@ -1757,3 +1757,104 @@ a.home-v2-profile-link:hover { background:rgba(255,255,255,.07); }
 .conference-certificate-copy { max-width:600px; }
 .conference-certificate-actions { display:none; }
 @media (max-width:760px) { .conference-certificate { grid-template-columns:1fr; } .conference-certificate-preview { width:min(92%,430px); } }
+
+
+/* APT 2026 — 150th anniversary archival feature */
+.conference-anniversary-book {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(118px, .28fr) 1fr;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  margin: clamp(2.2rem, 5vw, 4.5rem) 0;
+  padding: clamp(1.7rem, 4vw, 3.4rem);
+  border: 1px solid rgba(166, 136, 74, .34);
+  background: linear-gradient(135deg, rgba(250,248,241,.96), rgba(255,255,255,.98));
+  box-shadow: 0 24px 60px rgba(24, 55, 54, .08);
+  overflow: hidden;
+}
+.conference-anniversary-book::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: linear-gradient(#9f8144, #d6c08b, #9f8144);
+}
+.conference-anniversary-mark {
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(166,136,74,.38);
+  background: rgba(255,255,255,.68);
+  color: #9a7c3f;
+  letter-spacing: .16em;
+  font-size: .72rem;
+}
+.conference-anniversary-mark strong {
+  margin: .35rem 0;
+  color: #174f4d;
+  font-family: var(--font-serif);
+  font-size: clamp(3.8rem, 8vw, 6.2rem);
+  line-height: .9;
+  letter-spacing: -.06em;
+}
+.conference-anniversary-kicker,
+.conference-anniversary-feature small {
+  display: block;
+  color: #9a7c3f;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .15em;
+}
+.conference-anniversary-copy h3 {
+  max-width: 720px;
+  margin: .65rem 0 1rem;
+  color: #174f4d;
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  line-height: 1.05;
+}
+.conference-anniversary-copy > p {
+  max-width: 760px;
+  margin: 0;
+  color: #536664;
+  line-height: 1.75;
+}
+.conference-anniversary-feature {
+  margin: 1.6rem 0 1.4rem;
+  padding: 1.25rem 0 1.25rem 1.25rem;
+  border-left: 1px solid rgba(166,136,74,.55);
+}
+.conference-anniversary-feature strong {
+  display: block;
+  max-width: 720px;
+  margin: .55rem 0 .5rem;
+  color: #173f3e;
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 2.4vw, 1.55rem);
+  line-height: 1.28;
+}
+.conference-anniversary-feature span {
+  color: #667775;
+  font-size: .88rem;
+  line-height: 1.6;
+}
+.conference-anniversary-link {
+  display: inline-flex;
+  gap: .45rem;
+  align-items: center;
+  color: #174f4d;
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(23,79,77,.35);
+  padding-bottom: .3rem;
+}
+@media (max-width: 680px) {
+  .conference-anniversary-book { grid-template-columns: 1fr; }
+  .conference-anniversary-mark { min-height: 150px; }
+  .conference-anniversary-mark strong { font-size: 4.8rem; }
+  .conference-anniversary-feature { padding-left: 1rem; }
+}
