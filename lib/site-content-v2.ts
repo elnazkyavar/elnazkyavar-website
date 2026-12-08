@@ -32,6 +32,8 @@ export type Publication = {
   themes: string[];
   featured: boolean;
   publicationDate?: string;
+  volumeIssue?: string;
+  language?: string;
 };
 
 export const publications: Publication[] = [
@@ -75,6 +77,9 @@ export const publications: Publication[] = [
     externalUrl: "https://doi.org/10.71890/iper.2027.1246767",
     summary: "Published original research on growth, chlorophyll content, phycobiliproteins, and physiological adaptive responses of Spirulina platensis.",
     themes: ["salinity", "iron", "nitrogen", "chlorophyll", "phycobiliproteins", "physiological adaptation"],
+    publicationDate: "2026-11-23",
+    volumeIssue: "21(84)",
+    language: "Persian",
     featured: true,
   },
 ];
