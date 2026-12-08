@@ -180,7 +180,10 @@ export function InternalContentPage({ page }: { page: ContentPage }) {
                           <strong>When physiological responses diverge: What environmental interactions reveal about biological acclimation</strong>
                           <span>Elnaz Kyavar · Neda Soltani · Sara Saadatmand · Nariman Mosaffa · Hadi Tabani</span>
                         </div>
-                        <a className="conference-anniversary-link" href="https://www.physoc.org/events/advancing-physiology-together/" target="_blank" rel="noopener noreferrer">Explore the official 150th-anniversary record <span aria-hidden="true">↗</span></a>
+                        <div className="conference-anniversary-actions">
+                          <a className="conference-anniversary-link" href="/APT2026-Abstract_Book.pdf#page=19" target="_blank" rel="noopener noreferrer">Open the official Abstract Book · p. 19 <span aria-hidden="true">↗</span></a>
+                          <a className="conference-anniversary-link conference-anniversary-link--secondary" href="https://www.physoc.org/events/advancing-physiology-together/" target="_blank" rel="noopener noreferrer">Explore APT 2026 at The Physiological Society <span aria-hidden="true">↗</span></a>
+                        </div>
                       </div>
                     </section>
                     <a className="conference-poster-qr" href="https://api.ltb.io/show/ACUIL" target="_blank" rel="noopener noreferrer" aria-label="Open APT 2026 interactive conference poster">
