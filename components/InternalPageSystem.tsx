@@ -66,7 +66,7 @@ export function InternalHero({ eyebrow, title, intro, theme, action }: { eyebrow
 }
 
 function statusFor(page: ContentPage, section: ContentSection) {
-  if (page.slug === "publications") return section.number === "ACCEPTED" ? "Accepted" : "Published";
+  if (page.slug === "publications") return section.number === "ACCEPTED" ? "Accepted" : section.number === "CONFERENCE" ? "Published conference abstract" : "Published";
   if (page.slug === "projects") return section.body.toLowerCase().includes("invited") ? "Invited" : "In development";
   if (page.slug === "talks-conferences") return section.number === "APT 2026" ? "Oral presentation" : "Accepted speaker";
   return null;
@@ -130,10 +130,12 @@ export function InternalContentPage({ page }: { page: ContentPage }) {
       )}
       {page.slug === "evidence-mechanism" && <EvidencePathway />}
       <section className="internal-sections" aria-label={`${page.title} sections`}>
-        {page.sections.map((section) => {
+        {page.sections.map((section, index) => {
           const status = statusFor(page, section);
           return (
-            <article className={`internal-section internal-section--${section.number.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} key={`${section.number}-${section.title}`}>
+            <div key={`${section.number}-${section.title}`}>
+              {page.slug === "publications" && section.number === "CONFERENCE" && <header className="publication-group-heading"><span>Published Conference Abstracts</span><h2>Conference contributions with an official published record.</h2></header>}
+            <article className={`internal-section internal-section--${section.number.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}>
               {page.slug === "peer-review-editorial-service" && section.title.startsWith("Phytomedicine") && (
                 <div className="phytomedicine-corner-seal" aria-label="Elsevier reviewer recognition — 100 completed reviews">
                   <span>Elsevier</span><strong>100</strong><small>REVIEWS</small>
@@ -155,6 +157,7 @@ export function InternalContentPage({ page }: { page: ContentPage }) {
               </div>
               <div className="internal-section-geometry" aria-hidden="true"><i /><i /><i /></div>
             </article>
+            </div>
           );
         })}
       </section>
