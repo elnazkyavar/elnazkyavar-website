@@ -149,10 +149,28 @@ export function InternalContentPage({ page }: { page: ContentPage }) {
                 {section.points && <ul className="internal-points">{section.points.map((point) => <li key={point}><span aria-hidden="true">✓</span>{point}</li>)}</ul>}
                 <SectionLink section={section} />
                 {page.slug === "talks-conferences" && section.number === "APT 2026" && (
-                  <a className="conference-poster-qr" href="https://api.ltb.io/show/ACUIL" target="_blank" rel="noopener noreferrer" aria-label="Open APT 2026 interactive conference poster">
-                    <img src="/apt2026-interactive-poster-qr.svg" alt="QR code for the APT 2026 interactive conference poster" />
-                    <span><small>INTERACTIVE POSTER</small><strong>Scan to explore</strong></span>
-                  </a>
+                  <>
+                    <div className="conference-certificate" aria-labelledby="apt-certificate-title">
+                      <div className="conference-certificate-preview">
+                        <object data="/apt-2026-certificate-of-presentation.pdf#page=1&view=FitH" type="application/pdf" aria-label="Official Certificate of Presentation for Elnaz Kyavar, oral communication OC10 at Advancing Physiology Together 2026">
+                          <div className="conference-certificate-fallback"><span>THE PHYSIOLOGICAL SOCIETY</span><strong>Certificate of Presentation</strong><small>OC10 · Elnaz Kyavar · 2026</small></div>
+                        </object>
+                      </div>
+                      <div className="conference-certificate-copy">
+                        <span className="conference-certificate-kicker">OFFICIAL RECOGNITION</span>
+                        <h3 id="apt-certificate-title">Certificate of Presentation</h3>
+                        <p>Official recognition of oral communication OC10 at Advancing Physiology Together 2026, issued by The Physiological Society and signed by Professor Mike Tipton, President.</p>
+                        <div className="conference-certificate-actions">
+                          <a href="/apt-2026-certificate-of-presentation.pdf" target="_blank" rel="noopener noreferrer">View Official Certificate <span aria-hidden="true">↗</span></a>
+                          <a href="/apt-2026-certificate-of-presentation.pdf" download>Download Certificate (PDF) <span aria-hidden="true">↓</span></a>
+                        </div>
+                      </div>
+                    </div>
+                    <a className="conference-poster-qr" href="https://api.ltb.io/show/ACUIL" target="_blank" rel="noopener noreferrer" aria-label="Open APT 2026 interactive conference poster">
+                      <img src="/apt2026-interactive-poster-qr.svg" alt="QR code for the APT 2026 interactive conference poster" />
+                      <span><small>INTERACTIVE POSTER</small><strong>Scan to explore</strong></span>
+                    </a>
+                  </>
                 )}
               </div>
               <div className="internal-section-geometry" aria-hidden="true"><i /><i /><i /></div>
