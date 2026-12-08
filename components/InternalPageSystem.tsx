@@ -130,7 +130,7 @@ export function InternalContentPage({ page }: { page: ContentPage }) {
       )}
       {page.slug === "evidence-mechanism" && <EvidencePathway />}
       <section className="internal-sections" aria-label={`${page.title} sections`}>
-        {page.sections.map((section, index) => {
+        {page.sections.map((section) => {
           const status = statusFor(page, section);
           return (
             <div key={`${section.number}-${section.title}`}>
