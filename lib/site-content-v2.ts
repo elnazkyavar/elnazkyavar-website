@@ -95,15 +95,18 @@ export const contentPages: ContentPage[] = [
     slug: "publications",
     eyebrow: "Scholarly record",
     title: "Publications",
-    description: "Verified peer-reviewed and accepted scholarly work by Dr. Elnaz Kyavar.",
-    intro: "A curated record of peer-reviewed and accepted scholarly work, with verified bibliographic metadata and direct article links where available.",
-    sections: publications.map((publication) => ({
-      number: publication.status === "Accepted" ? "ACCEPTED" : String(publication.year),
-      title: publication.title,
-      body: publication.summary,
-      meta: [`Authors: ${publication.authors.join(", ")}`, `Journal: ${publication.journal}`, `Type: ${publication.articleType}`, `Themes: ${publication.themes.join(" · ")}`],
-      link: { label: "View publication", href: `/publications/${publication.slug}` },
-    })),
+    description: "Verified peer-reviewed, accepted, and published conference contributions by Dr. Elnaz Kyavar.",
+    intro: "A curated record of peer-reviewed and accepted scholarly work, with conference abstracts identified separately and linked to official records where available.",
+    sections: [
+      ...publications.map((publication) => ({
+        number: publication.status === "Accepted" ? "ACCEPTED" : String(publication.year),
+        title: publication.title,
+        body: publication.summary,
+        meta: [`Authors: ${publication.authors.join(", ")}`, `Journal: ${publication.journal}`, `Type: ${publication.articleType}`, `Themes: ${publication.themes.join(" · ")}`],
+        link: { label: "View publication", href: `/publications/${publication.slug}` },
+      })),
+      { number: "CONFERENCE", title: "When physiological responses diverge: What environmental interactions reveal about biological acclimation", body: "Published conference abstract for oral communication OC10 at Advancing Physiology Together 2026. The abstract appears on page 19 of the official Abstract Book; it is presented here as a conference abstract, not as a full-length journal article.", meta: ["Authors: Elnaz Kyavar, Neda Soltani, Sara Saadatmand, Nariman Mosaffa, Hadi Tabani", "Proceedings: Proceedings of The Physiological Society · Volume 78 · 2026", "Meeting: Advancing Physiology Together 2026 · The Physiological Society", "Locator: OC10 · Abstract Book p. 19", "Type: Published Conference Abstract"], links: [{ label: "Official conference record (OC10)", href: "https://www.physoc.org/events/advancing-physiology-together/" }, { label: "Interactive ePoster", href: "https://api.ltb.io/show/ACUIL" }] },
+    ],
   },
   {
     slug: "evidence-mechanism",
@@ -132,15 +135,15 @@ export const contentPages: ContentPage[] = [
   {
     slug: "peer-review-editorial-service",
     eyebrow: "Scientific service",
-    title: "100+ peer reviews completed across international journals.",
+    title: "148 peer reviews completed across international journals.",
     description: "Peer review and scientific service by Dr. Elnaz Kyavar.",
     intro: "My peer-review work focuses on methodological validity, reproducibility, statistical design, causal inference, mechanistic calibration, and data-to-claim alignment. The aim is to provide reviews that are rigorous enough for editorial decision-making and constructive enough to help authors strengthen the scientific record.",
     sections: [
-      { number: "01", title: "Phytomedicine — Elsevier", body: "100 completed peer reviews for Phytomedicine between November 2025 and October 2026, formally recognized by the Editors of Phytomedicine through an Elsevier Certificate of Reviewing.", points: ["Mechanistic phytomedicine · multi-omics · systems pharmacology", "Network pharmacology · experimental validation · evidence–claim calibration"], link: { label: "View reviewing certificate", href: "/peer-review-editorial-service/phytomedicine-recognition" } },
-      { number: "02", title: "Systems Ethnopharmacology and Sustainable Bioresources — Elsevier", body: "Review focus across natural bioresources, ethnopharmacology, experimental evaluation, and extract or formulation characterization and reproducibility." },
-      { number: "03", title: "Applied Biochemistry and Biotechnology — Springer Nature", body: "Review focus across bioprocess engineering, biotechnology, process optimization, experimental design, and data interpretation." },
-      { number: "04", title: "Toxicology Research — Oxford University Press", body: "Review focus across nanotoxicology, systemic toxicity, oxidative stress, and experimental toxicology." },
-      { number: "05", title: "RSC Advances — Royal Society of Chemistry", body: "Review focus across chemical identity, analytical provenance, evidence–claim alignment, and experimental validation." },
+      { number: "01", title: "Phytomedicine — Elsevier", body: "116 completed peer reviews. The first 100 reviews, completed between November 2025 and October 2026, were formally recognized by the Editors of Phytomedicine through an Elsevier Certificate of Reviewing.", points: ["Mechanistic phytomedicine · multi-omics · systems pharmacology", "Network pharmacology · experimental validation · evidence–claim calibration"], link: { label: "View reviewing certificate", href: "/peer-review-editorial-service/phytomedicine-recognition" } },
+      { number: "02", title: "Systems Ethnopharmacology and Sustainable Bioresources — Elsevier", body: "23 completed peer reviews across natural bioresources, ethnopharmacology, experimental evaluation, and extract or formulation characterization and reproducibility." },
+      { number: "03", title: "Applied Biochemistry and Biotechnology — Springer Nature", body: "3 completed peer reviews across bioprocess engineering, biotechnology, process optimization, experimental design, and data interpretation." },
+      { number: "04", title: "Toxicology Research — Oxford University Press", body: "1 completed peer review across nanotoxicology, systemic toxicity, oxidative stress, and experimental toxicology." },
+      { number: "05", title: "RSC Advances — Royal Society of Chemistry", body: "5 completed peer reviews across chemical identity, analytical provenance, evidence–claim alignment, and experimental validation." },
       { number: "ROLE", title: "Recognized reviewer roles", body: "Reviewer-pool membership is presented as scientific service, not as an editorial-board appointment.", points: ["Royal Society of Chemistry — Member of the Official Reviewer Pool", "Oxford University Press / Toxicology Research — Member of the Official Reviewer Pool"] },
       { number: "METHOD", title: "Reviewer approach", body: "A consistent framework for assessing study validity and aligning interpretation with the evidence presented.", points: ["Experimental unit and replication audit", "Controls and comparator validity", "Statistical design and multiplicity", "Method–result consistency", "Mechanistic claim calibration", "Computational prediction vs experimental validation", "Multi-omics and pathway interpretation", "Reproducibility and transparent limitations"] },
     ],
@@ -152,7 +155,7 @@ export const contentPages: ContentPage[] = [
     description: "Confirmed talks and conference participation by Dr. Elnaz Kyavar.",
     intro: "Confirmed scientific speaking and conference contributions.",
     sections: [
-      { number: "APT 2026", title: "When physiological responses diverge: What environmental interactions reveal about biological acclimation", body: "An evidence-led examination of divergent physiological responses under interacting environmental conditions, presented at Advancing Physiology Together 2026.", meta: ["Role: Oral Communication (OC10) — Presented", "Event: Advancing Physiology Together 2026 — The Physiological Society", "Presentation date: 26 November 2026", "Format: Online oral communication · 10-minute talk + 5-minute Q&A", "Abstract: ID #7 · Official Conference Programme (OC10)", "Digital ePoster: Published in the official APT 2026 ePoster Showcase (Learning Toolbox/Kubify)"], links: [{ label: "Official Conference Programme (OC10)", href: "https://www.physoc.org/events/advancing-physiology-together/#tab-02" }, { label: "View interactive conference poster", href: "https://api.ltb.io/show/ACUIL" }] },
+      { number: "APT 2026", title: "When physiological responses diverge: What environmental interactions reveal about biological acclimation", body: "Oral communication OC10, delivered online at Advancing Physiology Together 2026 and published as a conference abstract in the official meeting record. The related interactive ePoster is a companion output from the same research.", meta: ["Role: Presenting author — Dr. Elnaz Kyavar", "Organizer: The Physiological Society, UK", "Venue: Royal Society of Medicine · London, United Kingdom", "Conference dates: 25–26 November 2026", "Presentation date: 26 November 2026", "Format: Online Oral Communication (OC10) · 10-minute talk + 5-minute Q&A", "Authors: Elnaz Kyavar · Neda Soltani · Sara Saadatmand · Nariman Mosaffa · Hadi Tabani", "Published abstract: Proceedings of The Physiological Society · Volume 78 · 2026 · Abstract Book p. 19", "Digital ePoster: Official APT 2026 ePoster Showcase · Learning Toolbox / Kubify", "Certificate: Official Certificate of Presentation issued 8 December 2026"], links: [{ label: "Official Conference Programme (OC10)", href: "https://www.physoc.org/events/advancing-physiology-together/" }, { label: "View interactive conference poster", href: "https://api.ltb.io/show/ACUIL" }] },
       { number: "2026", title: "Rethinking Microbial Biomanufacturing: Lessons from Biological Interactions", body: "A perspective on interpreting interaction effects in microbial biomanufacturing as biologically informative signals rather than treating them only as components of process-optimization models.", meta: ["Role: Accepted Speaker", "Event: International Conference on Clinical Microbiology, Virology and Infectious Diseases", "Location: Rome, Italy", "Dates: 9–11 November 2026", "Status: Abstract published online; listed in the official conference speaker programme (Day 1)"], link: { label: "Official speaker listing", href: "https://mindspaceconferences.com/clinicalmicrobiology/speakers/" } },
     ],
   },
@@ -199,6 +202,19 @@ export type ResearchUpdate = {
 };
 
 export const researchUpdates: ResearchUpdate[] = [
+  {
+    title: "Oral Communication Published in the Proceedings of The Physiological Society",
+    slug: "apt-2026-oral-communication-published",
+    date: "8 December 2026",
+    dateIso: "2026-12-08",
+    contentType: "conferenceUpdate",
+    category: "Conference Update",
+    author: "Dr. Elnaz Kyavar",
+    shortSummary: "Oral communication OC10 from Advancing Physiology Together 2026 is now documented with its published conference abstract, official Abstract Book record, interactive ePoster, and Certificate of Presentation.",
+    externalLink: "/talks-conferences",
+    tags: ["The Physiological Society", "Advancing Physiology Together 2026", "OC10", "conference abstract", "biological acclimation"],
+    featuredOnHome: true,
+  },
   {
     title: "From association to mechanism: what evidence actually changes a biological claim?",
     slug: "from-association-to-mechanism",
