@@ -152,9 +152,12 @@ export function InternalContentPage({ page }: { page: ContentPage }) {
                   <>
                     <div className="conference-certificate" aria-labelledby="apt-certificate-title">
                       <div className="conference-certificate-preview">
-                        <object data="/apt-2026-certificate-of-presentation.pdf#page=1&view=FitH" type="application/pdf" aria-label="Official Certificate of Presentation for Elnaz Kyavar, oral communication OC10 at Advancing Physiology Together 2026">
-                          <div className="conference-certificate-fallback"><span>THE PHYSIOLOGICAL SOCIETY</span><strong>Certificate of Presentation</strong><small>OC10 · Elnaz Kyavar · 2026</small></div>
-                        </object>
+                        <a href="/apt-2026-certificate-of-presentation.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open the official Certificate of Presentation PDF">
+                          <img
+                            src="/apt-2026-certificate-preview.png"
+                            alt="Official Certificate of Presentation issued by The Physiological Society to Elnaz Kyavar for oral communication OC10 at Advancing Physiology Together 2026"
+                          />
+                        </a>
                       </div>
                       <div className="conference-certificate-copy">
                         <span className="conference-certificate-kicker">OFFICIAL RECOGNITION</span>
