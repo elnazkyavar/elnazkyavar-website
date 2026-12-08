@@ -43,7 +43,7 @@ export default async function PublicationPage({ params }: PublicationPageProps) 
       ? { "@type": "Person", "@id": `${getSiteUrl()}/#person`, name }
       : { "@type": "Person", name }),
     isPartOf: { "@type": "Periodical", name: publication.journal },
-    datePublished: publication.publicationDate ?? String(publication.year),
+    ...(publication.status === "Published" ? { datePublished: publication.publicationDate ?? String(publication.year) } : {}),
     description: publication.summary,
     keywords: publication.themes.join(", "),
     url: canonical,
