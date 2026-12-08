@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "../../../components/SiteLink";
 import { Header } from "../../../components/Header";
 import { Footer } from "../../../components/Footer";
-import { academicProfiles, getSiteUrl } from "../../../lib/site-config";
+import { getSiteUrl } from "../../../lib/site-config";
 
 export const metadata: Metadata = {
   title: "دکتر الناز کیاور | Elnaz Kyavar — پژوهشگر فیزیولوژی گیاهی و زیست‌فناوری",
@@ -34,13 +34,7 @@ export default function PersianProfilePage() {
         isPartOf: { "@id": `${baseUrl}/#website` },
       },
       {
-        "@type": "Person",
         "@id": `${baseUrl}/#person`,
-        name: "Dr. Elnaz Kyavar",
-        alternateName: ["الناز کیاور", "دکتر الناز کیاور", "Elnaz Kyavar", "Elnaz Kiavar"],
-        url: baseUrl,
-        jobTitle: ["Plant Physiologist", "Biotechnology Researcher", "پژوهشگر فیزیولوژی گیاهی و زیست‌فناوری"],
-        sameAs: academicProfiles.map((profile) => profile.href),
       },
     ],
   };
