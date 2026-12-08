@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { Geist, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 import { siteName } from "../lib/site-data";
@@ -22,7 +23,10 @@ export const metadata: Metadata = {
   icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const requestHeaders = await headers();
+  const documentLanguage = requestHeaders.get("x-site-language") === "fa-IR" ? "fa-IR" : "en";
+  const documentDirection = documentLanguage === "fa-IR" ? "rtl" : "ltr";
   const baseUrl = getSiteUrl();
   const personId = `${baseUrl}/#person`;
   const personSchema = {
@@ -74,7 +78,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   };
 
   return (
-    <html lang="en">
+    <html lang={documentLanguage} dir={documentDirection}>
       <body className={`${sans.variable} ${serif.variable}`}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
         {children}
