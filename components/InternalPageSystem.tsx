@@ -160,10 +160,6 @@ export function InternalContentPage({ page }: { page: ContentPage }) {
                         <span className="conference-certificate-kicker">OFFICIAL RECOGNITION</span>
                         <h3 id="apt-certificate-title">Certificate of Presentation</h3>
                         <p>Official recognition of oral communication OC10 at Advancing Physiology Together 2026, issued by The Physiological Society and signed by Professor Mike Tipton, President.</p>
-                        <div className="conference-certificate-actions">
-                          <a href="/apt-2026-certificate-of-presentation.pdf" target="_blank" rel="noopener noreferrer">View Official Certificate <span aria-hidden="true">↗</span></a>
-                          <a href="/apt-2026-certificate-of-presentation.pdf" download>Download Certificate (PDF) <span aria-hidden="true">↓</span></a>
-                        </div>
                       </div>
                     </div>
                     <a className="conference-poster-qr" href="https://api.ltb.io/show/ACUIL" target="_blank" rel="noopener noreferrer" aria-label="Open APT 2026 interactive conference poster">
