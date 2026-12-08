@@ -165,6 +165,24 @@ export function InternalContentPage({ page }: { page: ContentPage }) {
                         <p>Official recognition of oral communication OC10 at Advancing Physiology Together 2026, issued by The Physiological Society and signed by Professor Mike Tipton, President.</p>
                       </div>
                     </div>
+                    <section className="conference-anniversary-book" aria-labelledby="apt-anniversary-book-title">
+                      <div className="conference-anniversary-mark" aria-hidden="true">
+                        <span>1876</span>
+                        <strong>150</strong>
+                        <span>2026</span>
+                      </div>
+                      <div className="conference-anniversary-copy">
+                        <span className="conference-anniversary-kicker">THE PHYSIOLOGICAL SOCIETY · 150TH ANNIVERSARY</span>
+                        <h3 id="apt-anniversary-book-title">A contribution to the Society’s historical record</h3>
+                        <p>The Physiological Society designated 2026 as its 150th anniversary year. Abstracts presented across the year are being preserved in a special 150th Anniversary Abstract Booklet — a historical archive capturing a snapshot of physiological research in 2026.</p>
+                        <div className="conference-anniversary-feature">
+                          <small>FEATURED CONTRIBUTION · OC10 · ABSTRACT BOOK p. 19</small>
+                          <strong>When physiological responses diverge: What environmental interactions reveal about biological acclimation</strong>
+                          <span>Elnaz Kyavar · Neda Soltani · Sara Saadatmand · Nariman Mosaffa · Hadi Tabani</span>
+                        </div>
+                        <a className="conference-anniversary-link" href="https://www.physoc.org/events/advancing-physiology-together/" target="_blank" rel="noopener noreferrer">Explore the official 150th-anniversary record <span aria-hidden="true">↗</span></a>
+                      </div>
+                    </section>
                     <a className="conference-poster-qr" href="https://api.ltb.io/show/ACUIL" target="_blank" rel="noopener noreferrer" aria-label="Open APT 2026 interactive conference poster">
                       <img src="/apt2026-interactive-poster-qr.svg" alt="QR code for the APT 2026 interactive conference poster" />
                       <span><small>INTERACTIVE POSTER</small><strong>Scan to explore</strong></span>
