@@ -1703,3 +1703,50 @@ a.home-v2-profile-link:hover { background:rgba(255,255,255,.07); }
 @media (max-width:720px) {
   .publication-group-heading { width:calc(100% - 2rem); margin-top:3.25rem; }
 }
+
+
+/* APT 2026 official certificate */
+.conference-certificate {
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(260px,.88fr) minmax(300px,1.12fr);
+  gap:clamp(1.5rem,3.5vw,3.4rem);
+  align-items:center;
+  margin-top:2.2rem;
+  padding:clamp(1rem,2vw,1.45rem);
+  border:1px solid rgba(164,134,75,.28);
+  background:linear-gradient(135deg,rgba(255,255,255,.96),rgba(246,249,248,.92));
+  box-shadow:0 20px 55px rgba(31,83,86,.07);
+}
+.conference-certificate::before {
+  content:"";
+  position:absolute;
+  inset:0 auto 0 0;
+  width:3px;
+  background:#a4864b;
+}
+.conference-certificate-preview {
+  aspect-ratio:1/1.414;
+  overflow:hidden;
+  background:#fff;
+  border:1px solid rgba(31,83,86,.12);
+  box-shadow:0 14px 34px rgba(24,48,50,.12);
+}
+.conference-certificate-preview object { width:100%; height:100%; display:block; border:0; }
+.conference-certificate-fallback { height:100%; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:.7rem; padding:2rem; text-align:center; color:#244f54; background:#fff; }
+.conference-certificate-fallback span,.conference-certificate-kicker { color:#a4864b; font-size:.62rem; font-weight:800; letter-spacing:.16em; }
+.conference-certificate-fallback strong { font:520 1.6rem/1.1 var(--font-serif),serif; }
+.conference-certificate-fallback small { color:#667776; }
+.conference-certificate-copy h3 { margin:.55rem 0 .75rem; color:#244f54; font:520 clamp(1.65rem,3vw,2.45rem)/1.08 var(--font-serif),serif; letter-spacing:-.025em; }
+.conference-certificate-copy p { max-width:620px; color:#536766; line-height:1.75; }
+.conference-certificate-actions { display:flex; flex-wrap:wrap; gap:.7rem; margin-top:1.35rem; }
+.conference-certificate-actions a { display:inline-flex; align-items:center; gap:.55rem; min-height:42px; padding:.72rem .95rem; border:1px solid rgba(31,83,86,.18); color:#244f54; background:#fff; text-decoration:none; font-size:.78rem; font-weight:750; letter-spacing:.02em; transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease; }
+.conference-certificate-actions a:first-child { background:#244f54; color:#fff; border-color:#244f54; }
+.conference-certificate-actions a:hover { transform:translateY(-2px); border-color:#a4864b; box-shadow:0 9px 22px rgba(31,83,86,.08); }
+@media (max-width:760px) {
+  .conference-certificate { grid-template-columns:1fr; padding:1rem; }
+  .conference-certificate-preview { width:min(100%,420px); margin:0 auto; }
+  .conference-certificate-copy { padding:.35rem .25rem .5rem; }
+  .conference-certificate-actions { flex-direction:column; }
+  .conference-certificate-actions a { justify-content:center; text-align:center; }
+}
