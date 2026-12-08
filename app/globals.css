@@ -1750,3 +1750,10 @@ a.home-v2-profile-link:hover { background:rgba(255,255,255,.07); }
   .conference-certificate-actions { flex-direction:column; }
   .conference-certificate-actions a { justify-content:center; text-align:center; }
 }
+
+/* Certificate presentation refinement — visual recognition, not file distribution */
+.conference-certificate { grid-template-columns:minmax(330px,.98fr) minmax(300px,1.02fr); gap:clamp(1.8rem,4vw,4.2rem); padding:clamp(1.15rem,2.5vw,1.8rem); }
+.conference-certificate-preview { width:min(100%,520px); justify-self:center; border:1px solid rgba(164,134,75,.34); box-shadow:0 22px 52px rgba(24,48,50,.14),0 0 0 7px rgba(255,255,255,.92),0 0 0 8px rgba(164,134,75,.12); }
+.conference-certificate-copy { max-width:600px; }
+.conference-certificate-actions { display:none; }
+@media (max-width:760px) { .conference-certificate { grid-template-columns:1fr; } .conference-certificate-preview { width:min(92%,430px); } }
