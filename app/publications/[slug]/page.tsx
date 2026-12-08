@@ -61,7 +61,7 @@ export default async function PublicationPage({ params }: PublicationPageProps) 
         <p>{publication.authors.join(", ")}</p>
       </header>
       <section className="publication-detail-record">
-        <aside aria-label="Publication record"><span>Journal</span><strong>{publication.journal}</strong>{publication.doi && <><span>DOI</span><strong>{publication.doi}</strong></>}</aside>
+        <aside aria-label="Publication record"><span>Journal</span><strong>{publication.journal}</strong>{publication.volumeIssue && <><span>Volume / Issue</span><strong>{publication.volumeIssue}</strong></>}{publication.publicationDate && <><span>Published online</span><strong>{new Date(`${publication.publicationDate}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</strong></>}{publication.language && <><span>Language</span><strong>{publication.language}</strong></>}{publication.doi && <><span>DOI</span><strong>{publication.doi}</strong></>}</aside>
         <div><p className="publication-detail-label">Scientific summary</p><p className="publication-detail-summary">{publication.summary}</p><div className="publication-detail-themes" aria-label="Research themes">{publication.themes.map((theme) => <span key={theme}>{theme}</span>)}</div>{publication.externalUrl && <a className="internal-section-link" href={publication.externalUrl} target="_blank" rel="noopener noreferrer">View published article <span aria-hidden="true">↗</span></a>}</div>
       </section>
       <nav className="research-note-next" aria-label="Continue exploring"><p>Related research area</p><Link href="/research">Cyanobacterial biotechnology &amp; bioprocessing <span aria-hidden="true">→</span></Link></nav>
