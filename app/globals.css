@@ -1676,3 +1676,30 @@ a.home-v2-profile-link:hover { background:rgba(255,255,255,.07); }
   .conference-poster-qr img { width:62px; height:62px; }
   .conference-poster-qr { gap:.65rem; padding:.52rem .75rem .52rem .52rem; }
 }
+
+
+/* December 2026 scholarly record grouping */
+.publication-group-heading {
+  width:min(1180px,calc(100% - 2.8rem));
+  margin:clamp(4rem,7vw,7rem) auto 1.4rem;
+  padding-top:1.4rem;
+  border-top:1px solid rgba(31,83,86,.16);
+}
+.publication-group-heading span {
+  display:block;
+  color:#a4864b;
+  font-size:.62rem;
+  font-weight:800;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+}
+.publication-group-heading h2 {
+  max-width:720px;
+  margin:.55rem 0 0;
+  color:#244f54;
+  font:520 clamp(1.45rem,2.6vw,2.2rem)/1.18 var(--font-serif),serif;
+  letter-spacing:-.025em;
+}
+@media (max-width:720px) {
+  .publication-group-heading { width:calc(100% - 2rem); margin-top:3.25rem; }
+}
