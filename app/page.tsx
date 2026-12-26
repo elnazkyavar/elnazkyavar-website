@@ -75,7 +75,7 @@ export default async function Home() {
             <Link className="home-v2-card home-v2-card-service" href="/peer-review-editorial-service">
               <div>
                 <span className="home-v2-card-kicker">Peer Review &amp; Editorial</span>
-                <h3>148 peer reviews across international journals.</h3>
+                <h3>157 peer reviews across international journals.</h3>
                 <p>Constructive, evidence-calibrated reviewing with emphasis on methodological clarity, statistics, mechanism, and data-to-claim alignment.</p>
                 <div className="home-v2-journals" aria-label="Selected journals reviewed for">
                   <span>Phytomedicine</span>
