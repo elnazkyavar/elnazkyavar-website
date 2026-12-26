@@ -78,6 +78,7 @@ export default async function ResearchNotePage({ params }: NotePageProps) {
         mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
         keywords: note.tags.join(", "),
         ...(note.video ? { video: { "@id": videoId } } : {}),
+        ...(note.relatedPublication ? { citation: { "@type": "ScholarlyArticle", name: note.relatedPublication.title, url: `https://doi.org/${note.relatedPublication.doi}`, identifier: note.relatedPublication.doi } } : {}),
       },
       ...(note.video ? [{
         "@type": "VideoObject",
@@ -133,6 +134,12 @@ export default async function ResearchNotePage({ params }: NotePageProps) {
             {note.fullBody.map((paragraph, index) => (
               <p key={paragraph} className={index === note.fullBody.length - 1 ? "research-note-conclusion" : undefined}>{paragraph}</p>
             ))}
+            {note.relatedPublication ? (
+              <section aria-label="Related published research">
+                <h2>Related published research</h2>
+                <p><Link href={note.relatedPublication.href}>{note.relatedPublication.title}</Link>. <em>Process Biochemistry</em> (2026). DOI: <a href={`https://doi.org/${note.relatedPublication.doi}`} target="_blank" rel="noopener noreferrer">{note.relatedPublication.doi}</a>.</p>
+              </section>
+            ) : null}
           </div>
         </article>
 

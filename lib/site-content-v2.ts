@@ -206,6 +206,7 @@ export type ResearchUpdate = {
   tags: string[];
   featuredOnHome: boolean;
   video?: { src: string; duration?: string; title?: string };
+  relatedPublication?: { title: string; href: string; doi: string };
 };
 
 export const researchUpdates: ResearchUpdate[] = [
